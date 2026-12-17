@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Success Stories | DataBinaries</title>
+  <meta name="description" content="Industry case studies on data lakehouse, MLOps, DevOps and AI platform engineering.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUeVpMwlqI9tMRAu8wRMWpBvc4jXqU7rbt6ev9DwtM76vNVVapSqqxVqv8iYnAiXKAiafdCwNAJHTY+tcUjXqcws/T///8VP78pbcBAuMo/uMkAAAAmZrJExNUA//8AAP8Af38kYaoAVaokYqwiXKI/f79I0OMkYalHzuB9//9V//8aRnchWJoiW6EAf/8/v7+c3PonAAAAMHRSTlMfHV+eCdenVgLLBQMEAw1fA5cGlssEAQT/asIA/PwBAQKyA9FwBP+T/gIDE05NAgQHjdueAAADiElEQVR42qWX6XqqMBCGwyZat6q1yxkJhIhsLvd/dycbEFZNmx8+tjIvycyXWRCMrxC25ESuG4T4X8nwQ2jcfgnopNYs3bJ/xIaAHMipWXS7HyRMAGD/cdIXvcHcCDBv7YCvM2AzH9ykA2Y1IYV5aHCEEK6EkhvzHprVhKUBACIAF+S2y7Q6RWwAgBgDZgZhxEQgz3NCcDcAaMd5h6sAkF8CAN5hKwhXWP0OwLRM5BbmrzuxgCJvHBJKaZfcs88BOHq8iS/3rrKusHkOiI7803IOO6tRXxKepRaSZ4CI7Xtj2TvvEmSBDetaFuIMs5aghwAFf7cXBJeALy/6rJUpANR94kTMzJWxWPUhFIB5MZwA4E+wdfPAs6C3gwlA+AmOspSUzOZHUoANB3xMKREX4KjXe47vO8HCb1z2JdWc1l4dAKzhIO0XtvjlDTSXzyGVF3I8jBY7v1g2N34kMiRVFHGp7uOoEiNsVfb5SkVEv00irdAYj/qggEPG7X1460f3SwXxzEgjAAzI434/QD6UfUsqNlDi0Sg8pAc8K9eeSfCd5aT4DoiqdBCPAnJwMuGAYkDfKqPNulkVtSTsSelGjfb2W8LyMrqpEkHdVTgKiEDEwNFcj13yzV9Lq+JU9koL0kXkcwHvmhBUibRaxG02NwB4wA8HOA0ggbRd2fr2bYDdASA464DUHajPLUD3CKBir9Y3RX2CBrgLJ2aOJiMmLcLbi7pMo94h2mEUOkKap1nMUMkfU86gqBuGtpSFDnyslZ6IZfU1v5VKiASW4SjgCHYmhNBSYsgNoi9wyWB5RtBTEruMj4FCDS5VKXU8panLwMQ8SKiuczIOUAllwQi4l1ASqQqKJpLqGuyLIkCxEs5s/BFiV4UyHgXgYiMPERzkDyt9E8nzpMq1sBCELHB8Vh1Zdm6kE1dpPZ8obSwSi4tWV3hhOdaqKp8WFr6HjRPoyzt2SttpsrSJG2vLY4wVVzQN4HLY/yyCrCpxxuUdRO1jHjwEssHITRsM9i6pRMv5t/ObKLze4sguqYCxJmtp0Oblq95laDUoBo1mmACVGSH+W6vb6bZfBWzWKkOTTlZ80u7febsfhi5rj1WGRzgyHTjkcyox30wGDqY8PvLsEdqSuji9mw+eVC9u1q8HT7n/+V8GT4KGRteXB09yBdPRtxo8WQ5Kz4iPIIbDNx88KZuY5fSP4+GH/gNpvKtDap+xGgAAAABJRU5ErkJggg==">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      flowchart: { curve: "basis", htmlLabels: true, useMaxWidth: true, nodeSpacing: 40, rankSpacing: 50 },
+      themeVariables: {
+        fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif",
+        fontSize: "16px",
+        primaryColor: "#eaf7fa",
+        primaryBorderColor: "#44c3d4",
+        primaryTextColor: "#173f73",
+        lineColor: "#5b6475",
+        clusterBkg: "#f6f8fb",
+        clusterBorder: "#c9d3e6"
+      }
+    });
+    window.__resolveMermaid(mermaid);
+  </script>
+  <script>
+    window.mermaidReady = new Promise((r) => { window.__resolveMermaid = r; });
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap">
+    <a class="brand" href="#/" aria-label="DataBinaries home"><span class="logo-full"></span></a>
+    <nav><a href="#/">Success Stories</a></nav>
+  </div></header>
+
+  <div id="app"></div>
+
+  <footer><div class="wrap">
+    <span class="foot-brand"><span class="logo-mark"></span> © DataBinaries · AI Platform Engineering</span>
+    <span>Data Lakehouse · MLOps · DevOps · AI Platform Engineering</span>
+  </div></footer>
+
+  <script src="data/cases.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
