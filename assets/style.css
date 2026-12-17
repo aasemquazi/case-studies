@@ -115,3 +115,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .tagstrip > div { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
 .tagstrip h3 { margin: 0 0 12px; font-size: 15px; color: var(--navy); }
 @media (max-width: 900px) { .tagstrip { grid-template-columns: 1fr; } }
+
+.usecases { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.uc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; position: relative; }
+.uc-num { position: absolute; top: 18px; right: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--navy-2); color: var(--white); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.uc h3 { margin: 0 40px 10px 0; color: var(--navy); font-size: 17px; }
+.section .uc p { font-size: 15px; margin: 0 0 8px; max-width: none; }
+.uc-result { color: var(--teal-dark); }
