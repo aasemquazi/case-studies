@@ -9,6 +9,18 @@
   const INDUSTRIES = window.INDUSTRIES || [];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const DEFAULT_STACK = [
+    ["Data integration", "Kafka (Confluent), Kafka Connect, Schema Registry"],
+    ["Lakehouse", "Amazon S3, bronze / silver / gold layers"],
+    ["Processing", "Apache Spark on EKS (Spark Operator)"],
+    ["Orchestration", "Apache Airflow"],
+    ["ML lifecycle", "Kubernetes training Jobs, MLflow tracking + model registry"],
+    ["Model serving", "KServe (one InferenceService per use case)"],
+    ["Delivery", "GitHub Actions, Docker, Amazon ECR, Argo CD"],
+    ["Infrastructure", "Terraform, EKS Auto Mode, Karpenter, Pod Identity"],
+    ["Operations", "CloudWatch, ITSM incident and change management"]
+  ];
+  const DEFAULT_MODULES = ["AWS Cloud", "DevOps CI/CD", "Kubernetes / EKS", "Kafka & Confluent", "Spark on EKS", "Airflow", "MLflow", "KServe", "Argo CD", "ITSM"];
   const initials = (name) => name.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
   function card(c) {
@@ -18,7 +30,7 @@
         <div class="industry">${esc(c.industry)}</div>
         <h3>${esc(c.name)}</h3>
         <p>${esc(c.summary)}</p>
-        <div class="meta"><span>${esc(c.region)}</span><span class="more">Read success story →</span></div>
+        <div class="meta"><span>${esc(c.region)}${c.useCases ? ` · ${c.useCases.length} use cases` : ""}</span><span class="more">Read success story →</span></div>
       </a>`;
   }
 
@@ -54,6 +66,8 @@
   async function renderStory(id) {
     const c = CASES.find((x) => x.id === id);
     if (!c) { renderList(""); return; }
+    c.stack = c.stack || DEFAULT_STACK;
+    c.modules = c.modules || DEFAULT_MODULES;
     document.title = `${c.name} | DataBinaries Success Stories`;
 
     const related = CASES.filter((x) => x.industry === c.industry && x.id !== c.id).slice(0, 3);
@@ -88,8 +102,22 @@
               <ul class="keylist">${c.challengePoints.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
             </div>
 
+            ${c.useCases ? `
             <div class="section">
-              <h2>Solution</h2>
+              <h2>Use cases on the platform</h2>
+              <div class="usecases">${c.useCases.map((u, i) => `
+                <div class="uc">
+                  <div class="uc-num">${i + 1}</div>
+                  <h3>${esc(u.name)}</h3>
+                  <p><strong>Problem.</strong> ${esc(u.problem)}</p>
+                  <p><strong>What was built.</strong> ${esc(u.built)}</p>
+                  <p class="uc-result"><strong>Result.</strong> ${esc(u.result)}</p>
+                </div>`).join("")}
+              </div>
+            </div>` : ""}
+
+            <div class="section">
+              <h2>${c.useCases ? "Platform solution" : "Solution"}</h2>
               ${c.solution.map((p) => `<p>${esc(p)}</p>`).join("")}
             </div>
 
